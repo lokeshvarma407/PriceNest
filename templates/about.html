@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}About · PriceNest{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <h1>About PriceNest</h1>
+  <p>PriceNest is an M.Tech academic project that compares sample prices for the same product across several shopping platforms.</p>
+  <h2>Where algorithms are used</h2>
+  <ul>
+    <li><strong>Price range filter:</strong> two binary searches on an index sorted with merge sort.</li>
+    <li><strong>Text and category search:</strong> linear search.</li>
+    <li><strong>Result and seller ordering:</strong> merge sort.</li>
+    <li><strong>Price history statistics:</strong> binary search finds the date range, a segment tree returns minimum, maximum and average.</li>
+    <li><strong>Performance page:</strong> runs and measures all six algorithms.</li>
+  </ul>
+  <h2>About the data</h2>
+  <p>Brands, products, specifications, prices, offers and history are simulated. Seller names are used only to label the demonstration; this project is not connected to or endorsed by any of them.</p>
+</div>
+{% endblock %}

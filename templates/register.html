@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register · PriceNest{% endblock %}
+{% block content %}
+<div class="auth panel">
+  <h1>Create account</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="form-label" for="name">Name</label><input class="form-control mb-3" id="name" name="name" required maxlength="80" autocomplete="name">
+    <label class="form-label" for="email">Email</label><input class="form-control mb-3" type="email" id="email" name="email" required autocomplete="email">
+    <label class="form-label" for="password">Password (8+ characters)</label><input class="form-control mb-3" type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+    <button class="btn btn-brand w-100">Register</button>
+  </form>
+  <p class="mt-3 mb-0">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div>
+{% endblock %}

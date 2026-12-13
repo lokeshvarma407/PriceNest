@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Price history · PriceNest{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1>Price history <span class="badge-sample">Sample data</span></h1>
+  <form id="history-form" class="panel row g-3 align-items-end mx-0">
+    <div class="col-md-5"><label class="form-label" for="product">Product</label>
+      <select class="form-select" id="product">{% for p in products %}<option value="{{ p.id }}" {{ 'selected' if p.id == selected }}>{{ p.name }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="from">From</label><input class="form-control" type="date" id="from"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="to">To</label><input class="form-control" type="date" id="to"></div>
+    <div class="col-md-1"><button class="btn btn-brand w-100">Show</button></div>
+  </form>
+  <div class="stat-grid three">
+    <div><span>Minimum</span><strong class="good" id="s-min">—</strong></div>
+    <div><span>Maximum</span><strong id="s-max">—</strong></div>
+    <div><span>Average</span><strong id="s-avg">—</strong></div>
+  </div>
+  <div id="history-message" class="empty" hidden></div>
+  <div class="panel chart-box"><canvas id="history-chart" aria-label="Price history by seller"></canvas></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin · PriceNest{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1>Admin dashboard</h1>
+  <details class="panel mb-3"><summary>Add a product</summary>
+    <form method="post" class="row g-3 mt-1">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% with product=none %}{% include "_product_fields.html" %}{% endwith %}
+      <div class="col-12"><button class="btn btn-brand">Add product</button></div>
+    </form>
+  </details>
+  <div class="panel mb-3">
+    <h2>Sellers</h2>
+    <ul>{% for s in sellers %}<li>{{ s.seller_name }} <span class="muted">{{ s.seller_website }}</span></li>{% endfor %}</ul>
+    <form method="post" class="row g-2">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add_seller">
+      <div class="col-md-4"><input class="form-control" name="seller_name" placeholder="Seller name" aria-label="Seller name" required maxlength="80"></div>
+      <div class="col-md-6"><input class="form-control" type="url" name="seller_website" placeholder="https://..." aria-label="Seller website"></div>
+      <div class="col-md-2"><button class="btn btn-outline-brand w-100">Add seller</button></div>
+    </form>
+  </div>
+  <h2>Products ({{ products|length }})</h2>
+  <div class="table-responsive panel p-0"><table class="table align-middle mb-0">
+    <thead><tr><th>Name</th><th>Brand</th><th>Category</th><th></th></tr></thead>
+    <tbody>{% for p in products %}<tr><td>{{ p.product_name }}</td><td>{{ p.brand }}</td><td>{{ p.category_name }}</td>
+      <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-brand" href="{{ url_for('admin.product', product_id=p.id) }}">Edit and prices</a>
+        <form method="post" action="{{ url_for('admin.delete_product', product_id=p.id) }}" class="d-inline" data-confirm="Delete this product with its prices and history?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

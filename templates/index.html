@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import search_form, product_card %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Compare prices. Discover better deals.</h1>
+    <p class="muted">Find the best prices and offers from multiple shopping platforms in one place.</p>
+    {{ search_form() }}
+    <div class="shortcuts">
+      {% for c in categories[:4] %}<a href="{{ url_for('products.listing', category=c.name) }}">{{ c.name }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="container section" id="categories">
+  <h2>Categories</h2>
+  <div class="category-grid">
+    {% set icons = ['phone','laptop','headphones','smartwatch','tv','house','plug'] %}
+    {% for c in categories %}
+    <a href="{{ url_for('products.listing', category=c.name) }}">
+      <i class="bi bi-{{ icons[loop.index0] if loop.index0 < icons|length else 'tag' }}"></i>
+      <strong>{{ c.name }}</strong><span class="muted small">{{ c.total }} products</span></a>
+    {% endfor %}
+  </div>
+</section>
+<section class="container section">
+  <h2>Best sample deals</h2>
+  <div class="product-grid">{% for p in deals %}{{ product_card(p) }}{% endfor %}</div>
+</section>
+<section class="container section">
+  <h2>Sample seller comparisons</h2>
+  <div class="product-grid">{% for p in featured %}{{ product_card(p) }}{% endfor %}</div>
+</section>
+{% endblock %}

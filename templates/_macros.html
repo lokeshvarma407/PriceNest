@@ -1,0 +1,22 @@
+{% macro search_form(value='') %}
+<form class="search-box" action="{{ url_for('products.listing') }}" role="search">
+  <label class="visually-hidden" for="hero-q">Search products</label>
+  <i class="bi bi-search"></i>
+  <input id="hero-q" name="q" value="{{ value }}" placeholder="Search live products in Google Shopping" autocomplete="off" maxlength="100">
+  <button class="btn btn-brand">Search</button>
+</form>
+{% endmacro %}
+
+{% macro product_card(p) %}
+<article class="product-card">
+  <img src="{{ p.image_url or '/static/images/fallback.svg' }}" alt="{{ p.name }}" loading="lazy">
+  <div class="body">
+    <div class="muted small">{{ p.brand }} · {{ p.category }}</div>
+    <h3><a href="{{ url_for('comparison.detail', product_id=p.id) }}">{{ p.name }}</a></h3>
+    <div><span class="price">{{ p.price|rupees }}</span>
+      {% if p.discount %}<del>{{ p.original_price|rupees }}</del> <span class="discount">{{ p.discount }}% off</span>{% endif %}</div>
+    <div class="muted small mb-2">{{ p.sellers }} seller{{ '' if p.sellers == 1 else 's' }}</div>
+    <a class="btn btn-outline-brand btn-sm w-100" href="{{ url_for('comparison.detail', product_id=p.id) }}">View comparison</a>
+  </div>
+</article>
+{% endmacro %}

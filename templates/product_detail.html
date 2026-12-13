@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ product.product_name }} · PriceNest{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="small muted mb-3"><a href="{{ url_for('products.listing') }}">Explore</a> / <a href="{{ url_for('products.listing', category=product.category) }}">{{ product.category }}</a></nav>
+  <div class="row g-4">
+    <div class="col-md-5"><img class="detail-image" src="{{ product.image_url or '/static/images/fallback.svg' }}" alt="{{ product.product_name }}"></div>
+    <div class="col-md-7">
+      <div class="muted">{{ product.brand }}</div>
+      <h1>{{ product.product_name }}</h1>
+      <p>{{ product.description }}</p>
+      <dl class="specs">{% for k, v in specs %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+      <a class="btn btn-outline-brand" href="{{ url_for('history.page', product=product.id) }}"><i class="bi bi-graph-up"></i> Price history</a>
+    </div>
+  </div>
+  {% if stats %}
+  <div class="stat-grid">
+    <div><span>Lowest price</span><strong class="good">{{ stats.low|rupees }}</strong></div>
+    <div><span>Highest price</span><strong>{{ stats.high|rupees }}</strong></div>
+    <div><span>Average price</span><strong>{{ stats.average|rupees }}</strong></div>
+    <div><span>Price difference</span><strong>{{ stats.difference|rupees }}</strong></div>
+    <div><span>Sellers</span><strong>{{ rows|length }}</strong></div>
+  </div>
+  <h2>Seller comparison <span class="badge-sample">Sample data</span></h2>
+  <div class="table-responsive panel p-0">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Platform</th><th>Price</th><th>Discount</th><th>Offers</th><th>Delivery</th><th>Stock</th><th>Last updated</th><th></th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr class="{{ 'best' if r.price == stats.low }}">
+          <td><strong>{{ r.seller_name }}</strong>{% if r.price == stats.low %}<div><span class="badge-best">Lowest price</span></div>{% endif %}</td>
+          <td class="text-nowrap"><strong>{{ r.price|rupees }}</strong>{% if r.discount %}<br><del>{{ r.original_price|rupees }}</del>{% endif %}</td>
+          <td>{% if r.discount %}<span class="discount">{{ r.discount }}%</span>{% else %}—{% endif %}</td>
+          <td class="small">{% for o in r.offers %}<div>{{ o.offer_description }}{% if o.eligibility %} <span class="muted">({{ o.eligibility }}{% if o.valid_until %}, until {{ o.valid_until }}{% endif %})</span>{% endif %}</div>{% else %}{{ r.offer_description or '—' }}{% endfor %}</td>
+          <td class="small">{{ r.delivery_info or 'Not available' }}</td>
+          <td><span class="stock {{ r.stock_status }}">{{ r.stock_status.replace('_', ' ')|capitalize }}</span></td>
+          <td class="small text-nowrap">{{ r.updated_at[:10] }}</td>
+          <td>{% if r.seller_website %}<a class="btn btn-sm btn-brand text-nowrap" href="{{ r.seller_website }}" target="_blank" rel="noopener noreferrer">Visit seller</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small mt-2">"Visit seller" opens the platform's home page. These sample products are not actually listed there.</p>
+  {% else %}<div class="empty">No seller has a price for this product yet.</div>{% endif %}
+</div>
+{% endblock %}
